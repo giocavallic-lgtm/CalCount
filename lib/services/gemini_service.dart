@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:google_generative_ai/google_generative_ai.dart';
-import '../config.dart';
 
 class FoodRecognitionResult {
   final String foodName;
@@ -26,7 +25,7 @@ class FoodRecognitionResult {
 }
 
 class GeminiService {
-  static const String _apiKey = AppConfig.geminiApiKey;
+  static const String _apiKey = String.fromEnvironment('GEMINI_API_KEY', defaultValue: '');
   static const String _modelName = 'gemini-2.5-flash';
 
   late final GenerativeModel _model;
